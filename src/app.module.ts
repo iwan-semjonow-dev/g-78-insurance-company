@@ -13,7 +13,7 @@ import { EmbeddingsModule } from './embeddings/embeddings.module.js';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'A4b7qY3Tti',
+      password: 'qwerty007',
       database: 'insurance_78',
       autoLoadEntities: true,
       synchronize: true,

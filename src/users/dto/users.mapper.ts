@@ -4,27 +4,27 @@ import { User } from '../user.entity.js';
 import { UserDto } from './user.dto.js';
 
 @Injectable()
-export class UsersMapper {
+export class UsersMapper{
   mapDtoToEntity(saveDto: UserSaveDto): User {
     const entity: User = new User();
     entity.email = saveDto.email;
     entity.password = saveDto.password;
     entity.name = saveDto.name;
 
-    return entity;
+    return entity
   }
 
   mapEntityToDto(entity: User): UserDto {
-    if (!entity) {
-      return new UserDto();
+    if (!entity){
+      return new UserDto()
     }
 
     const dto: UserDto = new UserDto();
     dto.id = entity.id;
     dto.name = entity.name;
-    dto.role = entity.role;
+    dto.role = entity.role
 
-    return dto;
+    return dto
   }
 
   mapEntityListToDtoList(entityList: User[]): UserDto[] {

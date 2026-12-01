@@ -50,6 +50,7 @@ export class CarsService {
     return this.mapper.mapEntityToDto(car);
   }
 
+  // вспомогательный метод
   async getActiveEntityById(id: number): Promise<Car | null> {
     const car: Car | null = await this.repository.findById(id);
 

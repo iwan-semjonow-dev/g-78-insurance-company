@@ -9,7 +9,7 @@ import { GeminiEmbeddingResponse } from '../types/embedding-response.js';
 export class GeminiClient {
   async generateContent(request: GeminiRequest): Promise<string> {
     const response: AxiosResponse<GeminiResponse> =
-      await axios.post<GeminiResponse>(process.env.GEMINI_URL!, request, { headers: { "x-goog-api-key": process.env.GEMINI_API_KEY } });
+      await axios.post<GeminiResponse>(process.env.GEMINI_URL!, request);
 
     return response.data.candidates[0].content.parts[0].text;
   }
@@ -18,14 +18,16 @@ export class GeminiClient {
     const requests: GeminiEmbeddingRequest[] = texts.map((text) => ({
       model: process.env.GEMINI_EMBEDDING_MODEL!,
       content: { parts: [{ text }] },
-      outputDimensionality: 1536,
+      embedContentConfig: {
+        outputDimensionality: 1536,
+      },
     }));
 
     const response = await axios.post<GeminiEmbeddingResponse>(
       process.env.GEMINI_BATCH_EMBEDDINGS_URL!,
       { requests },
       {
-        headers: { "x-goog-api-key": process.env.GEMINI_API_KEY },
+        params: { key: process.env.GEMINI_API_KEY },
         timeout: 30_000,
       },
     );
