@@ -18,16 +18,14 @@ export class GeminiClient {
     const requests: GeminiEmbeddingRequest[] = texts.map((text) => ({
       model: process.env.GEMINI_EMBEDDING_MODEL!,
       content: { parts: [{ text }] },
-      embedContentConfig: {
-        outputDimensionality: 1536,
-      },
+      outputDimensionality: 1536,
     }));
 
     const response = await axios.post<GeminiEmbeddingResponse>(
       process.env.GEMINI_BATCH_EMBEDDINGS_URL!,
       { requests },
       {
-        params: { key: process.env.GEMINI_API_KEY },
+        headers: { "x-goog-api-key": process.env.GEMINI_API_KEY },
         timeout: 30_000,
       },
     );
