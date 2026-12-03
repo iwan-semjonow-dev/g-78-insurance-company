@@ -18,9 +18,7 @@ export class GeminiClient {
     const requests: GeminiEmbeddingRequest[] = texts.map((text) => ({
       model: process.env.GEMINI_EMBEDDING_MODEL!,
       content: { parts: [{ text }] },
-      embedContentConfig: {
-        outputDimensionality: 1536,
-      },
+      outputDimensionality: 1536,
     }));
 
     const response = await axios.post<GeminiEmbeddingResponse>(
