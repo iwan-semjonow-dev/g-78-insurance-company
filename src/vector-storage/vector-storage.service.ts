@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { QdrantClient } from './qdrant/qdrant.client.js';
 import { EmbeddingsService } from '../embeddings/embeddings.service.js';
-import { SaveToDbRequestDto } from './dto/save-to-db-request.dto.js';
 import { QdrantPoint } from './qdrant/types/qdrant-point.js';
 import { randomUUID } from 'node:crypto';
 
@@ -12,9 +11,9 @@ export class VectorStorageService {
     private readonly embeddingService: EmbeddingsService,
   ) {}
 
-  async saveToDb(saveDto: SaveToDbRequestDto): Promise<void> {
+  async saveToDb(payloads: object[]): Promise<void> {
     // "{"text": "rules", author: "", "doc": "test.txt"}"
-    const texts: string[] = saveDto.payload.map((p: object): string =>
+    const texts: string[] = payloads.map((p: object): string =>
       JSON.stringify(p),
     );
 
@@ -23,7 +22,7 @@ export class VectorStorageService {
 
     const points: QdrantPoint[] = this.generatePoints(
       embeddings,
-      saveDto.payload,
+      payloads,
     );
 
     await this.client.save(points);
